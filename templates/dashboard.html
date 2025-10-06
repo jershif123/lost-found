@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Dashboard</h2>
+    <p>Welcome, {{ session.name }}</p>
+
+    <div class="dashboard-actions">
+        <a class="action-btn" href="{{ url_for('report_lost') }}">Report Lost Item</a>
+        <a class="action-btn" href="{{ url_for('report_found') }}">Report Found Item</a>
+        <a class="action-btn" href="{{ url_for('search') }}">Search Items</a>
+        <a class="action-btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <hr>
+    <h3>Community - Recent Lost Items</h3>
+    <div class="community-items">
+        {% if community_lost %}
+            {% for r in community_lost %}
+                <div class="community-card" style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; background:rgba(255,255,255,0.02); padding:10px; border-radius:10px;">
+                    {% if r.image_filename %}
+                        <img src="{{ url_for('uploaded_file', filename=r.image_filename) }}" alt="item" style="max-width:120px; border-radius:8px; object-fit:cover;">
+                    {% endif %}
+                    <div class="card-info" style="color:rgba(0,212,255,0.9)">
+                        <strong style="color:#fff">{{ r.item_name }}</strong><br>
+                        <small>{{ r.category }} — {{ r.location }} — {{ r.date }}</small><br>
+                        <p style="margin-top:6px; color:rgba(200,200,200,0.9)">{{ r.description }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No community reports yet.</p>
+        {% endif %}
+    </div>
+
+    <hr>
+    <h3>My Reports</h3>
+    <div class="reports">
+        <h4>Lost</h4>
+        {% if lost %}
+            <ul>
+            {% for r in lost %}
+                <li>{{ r.item_name }} — {{ r.category }} — {{ r.location }} — {{ r.date }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No lost reports yet.</p>
+        {% endif %}
+
+        <h4>Found</h4>
+        {% if found %}
+            <ul>
+            {% for r in found %}
+                <li>{{ r.item_name }} — {{ r.category }} — {{ r.location }} — {{ r.date }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No found reports yet.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

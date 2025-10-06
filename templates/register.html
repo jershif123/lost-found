@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Register</h2>
+    <p>Create your account</p>
+    <form method="POST" action="{{ url_for('register') }}">
+        <div class="input-group">
+            <input type="text" name="name" required class="input-field">
+            <label>Full name</label>
+            <div class="glow-line"></div>
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" required class="input-field">
+            <label>Email</label>
+            <div class="glow-line"></div>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" required class="input-field">
+            <label>Password</label>
+            <div class="glow-line"></div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="phone" class="input-field">
+            <label>Phone (optional)</label>
+            <div class="glow-line"></div>
+        </div>
+
+        <button type="submit" class="login-btn">
+            <span>REGISTER</span>
+            <div class="btn-glow"></div>
+        </button>
+
+        <div class="signup-link">
+            Already have account? <a href="{{ url_for('home') }}">Login</a>
+        </div>
+
+    </form>
+{% endblock %}

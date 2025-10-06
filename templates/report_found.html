@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Report Found Item</h2>
+    <form method="POST" action="{{ url_for('report_found') }}">
+        <div class="input-group">
+            <input type="text" name="item_name" required class="input-field"><label>Item name</label>
+            <div class="glow-line"></div>
+        </div>
+        <div class="input-group">
+            <input type="text" name="category" required class="input-field"><label>Category (e.g. Phone, Wallet)</label>
+            <div class="glow-line"></div>
+        </div>
+        <div class="input-group">
+            <input type="text" name="location" required class="input-field"><label>Location found</label>
+            <div class="glow-line"></div>
+        </div>
+        <div class="input-group">
+            <input type="date" name="date" class="input-field"><label>Date found</label>
+            <div class="glow-line"></div>
+        </div>
+        <div class="input-group">
+            <textarea name="description" class="input-field" style="height:80px"></textarea><label>Description</label>
+            <div class="glow-line"></div>
+        </div>
+        <button type="submit" class="login-btn"><span>REPORT</span><div class="btn-glow"></div></button>
+    </form>
+{% endblock %}

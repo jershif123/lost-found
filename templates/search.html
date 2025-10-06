@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Search Items</h2>
+    <form method="POST" action="{{ url_for('search') }}">
+        <div class="input-group"><input type="text" name="item_name" class="input-field"><label>Item name</label><div class="glow-line"></div></div>
+        <div class="input-group"><input type="text" name="category" class="input-field"><label>Category</label><div class="glow-line"></div></div>
+        <div class="input-group"><input type="text" name="location" class="input-field"><label>Location</label><div class="glow-line"></div></div>
+        <div class="input-group"><input type="date" name="date" class="input-field"><label>Date</label><div class="glow-line"></div></div>
+        <button type="submit" class="login-btn"><span>SEARCH</span><div class="btn-glow"></div></button>
+    </form>
+
+    <hr>
+    <h3>Results</h3>
+    <h4>Lost</h4>
+    {% if results.lost %}
+        <ul>
+        {% for r in results.lost %}
+            <li>{{ r.item_name }} — {{ r.category }} — {{ r.location }} — {{ r.date }} — {{ r.description }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No lost items matched.</p>
+    {% endif %}
+
+    <h4>Found</h4>
+    {% if results.found %}
+        <ul>
+        {% for r in results.found %}
+            <li>{{ r.item_name }} — {{ r.category }} — {{ r.location }} — {{ r.date }} — {{ r.description }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No found items matched.</p>
+    {% endif %}
+
+{% endblock %}
